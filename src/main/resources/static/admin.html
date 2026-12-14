@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TraceTest AI — Administrator Workspace</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Top Header -->
+    <header class="app-header">
+        <div class="header-container">
+            <div class="brand">
+                <div class="brand-icon" style="background:#fee2e2; color:#dc2626;">👑</div>
+                <div>
+                    <h1 class="brand-title">TraceTest <span class="ai-badge" style="background:linear-gradient(135deg, #dc2626, #b91c1c);">ADMIN</span></h1>
+                    <p class="brand-subtitle">System Administration & Role Governance Console</p>
+                </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 0.75rem;">
+                <span class="badge" style="background:#fee2e2; color:#991b1b; font-weight:700;">ROLE_ADMIN VERIFIED</span>
+                <a href="/dashboard" class="btn btn-secondary btn-sm">📋 QA Dashboard</a>
+                <a href="/author" class="btn btn-secondary btn-sm">✍️ Author Workspace</a>
+                <form action="/logout" method="post" class="logout-form" style="display:inline; margin:0; padding:0;">
+                    <input type="hidden" name="_csrf" class="csrf-input" value="">
+                    <button type="submit" class="btn btn-secondary btn-sm">🚪 Logout</button>
+                </form>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="section-header">
+            <div>
+                <h2>User Directory & Access Governance</h2>
+                <p class="text-muted">Manage system users, inspect assigned security roles, and control account activation status.</p>
+            </div>
+            <button class="btn btn-secondary" onclick="loadAdminData()">🔄 Refresh Directory</button>
+        </div>
+
+        <!-- Admin Stats Grid -->
+        <div class="metrics-grid">
+            <div class="metric-card metric-total">
+                <div class="metric-label">Total Accounts</div>
+                <div class="metric-value" id="admin-stat-total">0</div>
+                <div class="metric-sub">Registered across all tiers</div>
+            </div>
+            <div class="metric-card metric-failed">
+                <div class="metric-label">Administrators</div>
+                <div class="metric-value" id="admin-stat-admins">0</div>
+                <div class="metric-sub">Full system governance</div>
+            </div>
+            <div class="metric-card metric-pending">
+                <div class="metric-label">Project Authors</div>
+                <div class="metric-value" id="admin-stat-authors">0</div>
+                <div class="metric-sub">Author workspace access</div>
+            </div>
+            <div class="metric-card metric-passed">
+                <div class="metric-label">Standard Users</div>
+                <div class="metric-value" id="admin-stat-users">0</div>
+                <div class="metric-sub">QA testing access</div>
+            </div>
+        </div>
+
+        <!-- Users Table Card -->
+        <div class="card">
+            <div class="card-header">
+                <h3>Registered User Accounts</h3>
+            </div>
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 70px;">ID</th>
+                            <th>Full Name</th>
+                            <th>Email Address</th>
+                            <th style="width: 140px;">Security Role</th>
+                            <th style="width: 110px;">Status</th>
+                            <th style="width: 160px;">Registered At</th>
+                            <th style="width: 130px;" class="text-right">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-users-body">
+                        <tr><td colspan="7" class="text-center text-muted">Loading user directory...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="admin.js"></script>
+</body>
+</html>

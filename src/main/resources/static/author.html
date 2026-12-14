@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TraceTest AI — Project Author Workspace</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Top Header -->
+    <header class="app-header">
+        <div class="header-container">
+            <div class="brand">
+                <div class="brand-icon" style="background:#fef3c7; color:#b45309;">✍️</div>
+                <div>
+                    <h1 class="brand-title">TraceTest <span class="ai-badge" style="background:linear-gradient(135deg, #f59e0b, #d97706);">AUTHOR</span></h1>
+                    <p class="brand-subtitle">Project Creator & Architecture Workspace</p>
+                </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 0.75rem;">
+                <span class="badge" style="background:#fef3c7; color:#92400e; font-weight:700;">ROLE_AUTHOR VERIFIED</span>
+                <a href="/dashboard" class="btn btn-secondary btn-sm">📋 QA Dashboard</a>
+                <span id="author-admin-link"></span>
+                <form action="/logout" method="post" class="logout-form" style="display:inline; margin:0; padding:0;">
+                    <input type="hidden" name="_csrf" class="csrf-input" value="">
+                    <button type="submit" class="btn btn-secondary btn-sm">🚪 Logout</button>
+                </form>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <!-- Author Profile Hero -->
+        <div class="card" style="padding: 1.75rem; border-left: 5px solid #f59e0b;">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem;">
+                <div>
+                    <span class="badge" style="background:#fef3c7; color:#92400e; font-size:0.75rem; margin-bottom:0.5rem;" id="author-role-badge">PROJECT AUTHOR</span>
+                    <h2 style="font-size: 1.6rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.25rem;" id="author-display-name">Loading...</h2>
+                    <p style="color: var(--text-secondary); font-size: 0.95rem;" id="author-display-email">
+                        Verified Author Account
+                    </p>
+                </div>
+                <div style="text-align: right;">
+                    <span class="badge badge-passed" id="author-project-title">TraceTest AI</span>
+                    <p class="text-muted" style="margin-top: 0.35rem; font-size: 0.8rem;" id="author-stack-summary">Java 21 | Spring Boot 3.4.3</p>
+                </div>
+            </div>
+            <div style="margin-top: 1.25rem; font-size: 0.92rem; color: var(--text-secondary); line-height: 1.6;">
+                <strong>Project Overview:</strong> TraceTest AI is a layered Spring Boot and MySQL testing management platform
+                featuring relational test case tracking, execution audit logs, linked defect triage, and database-driven analytics.
+            </div>
+        </div>
+
+        <!-- Application Statistics from Backend -->
+        <div class="section-header" style="margin-top: 2rem;">
+            <div>
+                <h3>Platform Quality Metrics Overview</h3>
+                <p class="text-muted">Live test performance aggregated directly from MySQL persistence.</p>
+            </div>
+        </div>
+
+        <div class="metrics-grid">
+            <div class="metric-card metric-total">
+                <div class="metric-label">Total Test Cases</div>
+                <div class="metric-value" id="author-stat-total">0</div>
+                <div class="metric-sub">Across all registered modules</div>
+            </div>
+            <div class="metric-card metric-passed">
+                <div class="metric-label">Passing Rate</div>
+                <div class="metric-value" id="author-stat-pass-rate">0.0%</div>
+                <div class="metric-sub" id="author-stat-passed-sub">0 passed tests</div>
+            </div>
+            <div class="metric-card metric-failed">
+                <div class="metric-label">Failed Tests</div>
+                <div class="metric-value" id="author-stat-failed">0</div>
+                <div class="metric-sub">Under defect triage</div>
+            </div>
+            <div class="metric-card metric-bugs">
+                <div class="metric-label">Active Defects</div>
+                <div class="metric-value" id="author-stat-bugs">0</div>
+                <div class="metric-sub" id="author-stat-critical-sub">0 Critical</div>
+            </div>
+        </div>
+
+        <!-- Architecture Highlights -->
+        <div class="card" style="margin-top: 1.5rem;">
+            <div class="card-header">
+                <h3>🏛️ Architectural Design Highlights</h3>
+            </div>
+            <div class="card-body">
+                <div class="hero-features-list" id="author-architecture-container">
+                    <p class="text-muted">Loading architectural highlights...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Documentation & System Links -->
+        <div class="card">
+            <div class="card-header">
+                <h3>📖 Quick Documentation & Live System Endpoints</h3>
+            </div>
+            <div class="card-body">
+                <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;" id="author-docs-container">
+                    <p class="text-muted">Loading documentation links...</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="author.js"></script>
+</body>
+</html>
